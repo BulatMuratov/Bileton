@@ -1,0 +1,11 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    networks:
+      - eureka-net
+
+networks:
+  eureka-net:
+    external: true
