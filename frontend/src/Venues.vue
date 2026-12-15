@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import {ref,computed} from 'vue'
+import {ref} from 'vue'
 import {useRouter,useRoute} from 'vue-router'
 import {useSession,useTask} from './api'
-import {layout,type Venue} from './domain'
+import type {Venue} from './domain'
+import PlanEditor from './PlanEditor.vue'
+import {problem,type Plan} from './plan'
 import Hall from './Hall.vue'
 const {request}=useSession(),{busy,error,run}=useTask(),router=useRouter()
 const id=useRoute().params.id, fresh=id==='new'
 const venues=ref<Venue[]>([]), venue=ref<Venue>(),name=ref(''),description=ref('')
-const zones=ref([{name:'Партер',rows:5,columns:8}])
-const preview=computed(()=>{
-  if(!fresh) return venue.value
-  try {return layout(zones.value)} catch {return undefined}
-})
+const plan=ref<Plan>({width:1000,height:800,sections:[]})
 const key=crypto.randomUUID()
 if(!fresh) run(async()=>{
   if(!id) venues.value=await request<Venue[]>('/venues')
@@ -23,9 +21,10 @@ if(!fresh) run(async()=>{
   }
 })
 function save(){
+  if(fresh && problem(plan.value)) return
   run(async()=>{
     const info={name:name.value,description:description.value}
-    if(fresh) await request('/venues',{...info,...layout(zones.value)},key)
+    if(fresh) await request('/venues',{...info,...plan.value},key)
     else await request('/venues/'+id,info,undefined,'PATCH')
     await router.push('/admin/venues')
   })
@@ -44,27 +43,21 @@ function save(){
   <template v-else>
     <RouterLink to="/admin/venues">← Площадки</RouterLink>
     <h1>{{fresh?'Новая площадка':venue?.name}}</h1>
-    <form class="split" @submit.prevent="save" v-if="fresh||venue">
-      <fieldset class="panel" :disabled="busy">
+    <form @submit.prevent="save" v-if="fresh||venue">
+      <fieldset class="panel metadata" :disabled="busy">
         <label>Название<input v-model.trim="name" required maxlength="255"></label>
         <label>Описание<textarea v-model.trim="description" required maxlength="255"></textarea></label>
-        <template v-if="fresh">
-          <div class="zone" v-for="(z,i) in zones" :key="i">
-            <label>Секция {{i+1}}<input v-model.trim="z.name" required maxlength="80"></label>
-            <div class="row">
-              <label>Рядов<input type="number" v-model.number="z.rows" min="1" max="50" required></label>
-              <label>Мест в ряду<input type="number" v-model.number="z.columns" min="1" max="50" required></label>
-              <button type="button" class="plain" v-if="zones.length>1" @click="zones.splice(i,1)">Удалить</button>
-            </div>
-          </div>
-          <button type="button" class="plain" @click="zones.push({name:'',rows:3,columns:8})">＋ Секция</button>
-          <small>До 1000 мест. После создания схема фиксируется.</small>
-        </template>
-        <button :disabled="!preview||!name||!description">Сохранить</button>
+        <button :disabled="(fresh && !!problem(plan))||!name||!description">Сохранить</button>
       </fieldset>
-      <div class="panel"><Hall v-if="preview" :size="preview" :sections="preview.sections"/><p v-else>Заполните секции и проверьте число мест.</p></div>
+      <fieldset v-if="fresh" :disabled="busy"><PlanEditor :plan="plan"/></fieldset>
+      <div v-else-if="venue" class="panel"><Hall :size="venue" :sections="venue.sections"/></div>
     </form>
   </template>
   <p v-if="error" role="alert">{{error}}</p>
   <p v-if="busy">Подождите…</p>
 </template>
+<style scoped>
+.metadata{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:16px}
+.metadata label{flex:1 1 240px;margin:0}
+.metadata textarea{min-height:48px;height:48px}
+</style>

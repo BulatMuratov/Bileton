@@ -40,7 +40,7 @@ onMounted(()=>load())
   <p v-else-if="!shows.length">Мероприятий не найдено.</p>
   <div :class="admin?'panel':'grid'" v-if="shows.length">
     <RouterLink v-for="e in shows" :key="e.id" :class="admin?'entry':'show'" :to="(admin?'/admin/events/':'/events/')+e.id">
-      <div class="cover" :class="'art'+(parseInt(e.id[0],16)%3)">
+      <div class="cover" :class="'art-'+e.eventType">
         <span>{{types[e.eventType]}}</span><strong>{{e.name}}</strong>
       </div>
       <div><h2>{{e.name}}</h2><small>{{date(e.startAt)}} · {{venues.find(v=>v.id===e.venueId)?.name}}</small></div>

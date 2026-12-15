@@ -3,6 +3,7 @@ import {createPinia} from 'pinia'
 import {createRouter,createWebHistory} from 'vue-router'
 import App from './App.vue'
 import {useSession} from './api'
+import '@fontsource-variable/inter'
 import './style.css'
 
 const catalogue = ()=>import('./Catalogue.vue')

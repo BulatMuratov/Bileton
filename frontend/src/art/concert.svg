@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
+<defs>
+<linearGradient id="sky" x2=".35" y2="1"><stop stop-color="#251054"/><stop offset="1" stop-color="#9928af"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe999"/><stop offset="1" stop-color="#ffa664"/></linearGradient>
+</defs>
+<rect width="600" height="480" fill="url(#sky)"/>
+<path fill="#ffb5a4" opacity=".45" d="M50 0H120L510 450H340ZM500 0H580L230 465H80Z"/>
+<g transform="translate(315 181) rotate(34)" stroke="#220d45" stroke-width="9">
+<path fill="#ffeacb" d="M-50 37L-21 217H21L50 37Z"/><circle cy="-20" r="93" fill="url(#sun)"/>
+<path d="M-56 -65H56" stroke-linecap="round"/>
+<path d="M-56 -50H56" stroke-linecap="round"/>
+<path d="M-56 -35H56" stroke-linecap="round"/>
+<path d="M-56 -20H56" stroke-linecap="round"/>
+<path d="M-56 -5H56" stroke-linecap="round"/>
+<path d="M-56 10H56" stroke-linecap="round"/>
+<path d="M-56 25H56" stroke-linecap="round"/>
+<path d="M0 113V134" stroke-linecap="round"/></g>
+<g fill="#fff5c6">
+<path transform="translate(98 124) scale(0.55)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+<path transform="translate(169 65) scale(1)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+<path transform="translate(492 282) scale(0.55)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+<path transform="translate(547 71) scale(1)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+<path transform="translate(69 222) scale(0.55)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+</g>
+</svg>

@@ -5,7 +5,7 @@
   --paper:#f6f6f3;
   color:var(--ink);
   background:var(--paper);
-  font:16px/1.5 system-ui,sans-serif;
+  font:16px/1.5 "Inter Variable",system-ui,sans-serif;
 }
 * {box-sizing:border-box}
 body {margin:0}
@@ -14,9 +14,9 @@ header {background:white;border-bottom:1px solid var(--line);padding:16px 0}
 main {padding:36px 0 70px}
 .row,.entry {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .push {margin-left:auto}
-a {color:var(--purple);font-weight:600;text-decoration:none}
+a {color:var(--purple);font-weight:700;text-decoration:none}
 a:hover {text-decoration:underline}
-.brand {display:flex;align-items:center;gap:8px;font-size:30px;font-weight:850;letter-spacing:-2px;color:var(--ink);margin-right:20px}
+.brand {display:flex;align-items:center;gap:8px;font-size:30px;font-weight:700;letter-spacing:-2px;color:var(--ink);margin-right:20px}
 .brand i {background:var(--purple);color:white;transform:rotate(-17deg);border-radius:6px;padding:0 10px 0 8px;font-size:19px}
 nav a {color:var(--ink);padding:9px 14px;border-radius:12px;font-size:15px}
 nav .router-link-active {background:var(--ink);color:white}
@@ -25,13 +25,13 @@ h1 {font-size:clamp(32px,5vw,52px)}
 h2 {font-size:24px}
 small {display:block;color:#656571;margin:10px 0;font-size:14px}
 button,input,textarea,select,.button {font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:11px;padding:11px 15px;max-width:100%;min-width:0}
-button,.button {display:inline-block;background:var(--purple);color:white;border-color:transparent;font-weight:600;cursor:pointer;margin:4px 0}
+button,.button {display:inline-block;background:var(--purple);color:white;border-color:transparent;font-weight:700;cursor:pointer;margin:4px 0}
 .plain {background:white;color:var(--ink);border-color:var(--line)}
 button.push {margin-left:auto}
 :is(button,.button):not(:disabled):hover {filter:brightness(.93);text-decoration:none}
 button:disabled {opacity:.55;cursor:default}
 fieldset {border:0;padding:0;min-width:0;margin:0}
-label {display:grid;gap:6px;margin:14px 0;font-size:15px;font-weight:550;min-width:0}
+label {display:grid;gap:6px;margin:14px 0;font-size:15px;font-weight:600;min-width:0}
 label input,textarea,select {font-weight:400}
 textarea {min-height:90px;resize:vertical}
 .filters {margin:10px 0 24px}
@@ -46,24 +46,28 @@ textarea {min-height:90px;resize:vertical}
 .show {color:inherit;min-width:0}
 .show:hover {text-decoration:none;color:var(--purple)}
 .show h2 {margin-bottom:6px}
-.cover {position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.32;padding:7%;border-radius:20px;overflow:hidden;color:white;background:#31216a}
-.cover::before {content:'';position:absolute;inset:-40% -20% 5% 0;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 8px,#89e3ff 9px 11px);transform:rotate(-35deg) scaleY(.63);border-radius:50%}
-.cover::after {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(170deg,#0004,transparent 32%,#100c38ce)}
-.art1 {background:#9e291c}
-.art1::before {background:repeating-linear-gradient(58deg,#681028 0 14px,#ffbe84 14px 32px);inset:-10% -10% 12% 18%}
-.art2 {background:#064a45}
-.art2::before {background:repeating-conic-gradient(#ccfa92 0deg 3deg,transparent 3deg 10deg);inset:-30% -25% 0 0}
-.cover span {font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.cover strong {font-size:clamp(28px,3.8vw,52px);line-height:.98;font-weight:850;letter-spacing:-.055em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cover {position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.32;padding:7%;border-radius:20px;overflow:hidden;color:white;background:#31216a url('./art/other.svg') center/cover no-repeat}
+.cover::after {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e082845,transparent 35%,#0e0828e8)}
+.art-CONCERT {background-image:url('./art/concert.svg')}
+.art-THEATER {background-image:url('./art/theater.svg')}
+.art-OPERA {background-image:url('./art/opera.svg')}
+.art-BALLET {background-image:url('./art/ballet.svg')}
+.art-CINEMA {background-image:url('./art/cinema.svg')}
+.art-SPORTS {background-image:url('./art/sports.svg')}
+.cover span {font-size:12px;letter-spacing:.1em;text-transform:uppercase;align-self:flex-start;border-radius:20px;background:#100829bb;padding:6px 12px}
+
+.cover strong {font-size:clamp(28px,3.8vw,52px);line-height:.98;font-weight:700;letter-spacing:-.055em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .entry .cover {width:54px;height:62px;padding:0;border-radius:9px}
 .entry .cover>* {display:none}
 .login {max-width:970px;margin:5vh auto;align-items:stretch}
 .login .panel,.hero {margin:0}
-.hero {aspect-ratio:auto;min-height:390px}
+.hero {aspect-ratio:auto;min-height:420px;background-image:url('./art/night.svg');background-position:top right}
+.hero::after {background:linear-gradient(25deg,#100929ed 8%,#20105096 45%,transparent 71%)}
 .hero strong {font-size:clamp(36px,5.3vw,70px)}
 .zone {border-top:1px dashed var(--line);margin-top:20px}
 .zone label {flex:1;min-width:90px}
-.hall {overflow:auto;text-align:center;padding:12px 0;max-height:600px}
+.hall {text-align:center;min-width:0}
+.hall svg {display:block;width:100%;height:auto;max-height:70vh;max-height:70dvh}
 .stage {width:76%;border-top:4px solid #9693a8;border-radius:50%;margin:12px auto;letter-spacing:.32em;font-size:12px;padding:9px}
 .hall text {text-anchor:middle;fill:var(--ink);user-select:none}
 .spot rect {fill:#e9e5ff}
@@ -81,12 +85,12 @@ textarea {min-height:90px;resize:vertical}
   nav {order:3;width:100%;gap:3px}
   nav a {font-size:14px;padding:8px}
   .login {margin:0 auto;gap:14px}
-  .hero {min-height:220px}
+  .hero {min-height:265px;background-size:auto 110%;padding:5%}
 }
 @media(max-width:580px){
   .grid {grid-template-columns:1fr}
   .filters>* {width:100%;margin:0}
-  .cover strong {font-size:38px}
+  .cover strong {font-size:clamp(26px,8vw,38px)}
   main {padding-top:18px}
   .row {gap:6px}
 }

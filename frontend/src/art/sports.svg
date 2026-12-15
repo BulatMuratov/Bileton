@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
+<defs>
+<linearGradient id="sky" x2=".35" y2="1"><stop stop-color="#123831"/><stop offset="1" stop-color="#1b9073"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe999"/><stop offset="1" stop-color="#ff9260"/></linearGradient>
+</defs>
+<rect width="600" height="480" fill="url(#sky)"/>
+<path fill="none" stroke="#d7ff70" stroke-width="15" d="M0 325L600 60M0 405L600 140M0 485L600 220"/>
+<g transform="translate(319 172) rotate(-30)"><circle r="138" fill="url(#sun)"/><path d="M-138 0H138M0-138V138M-88-105Q-5 0-88 105M88-105Q5 0 88 105" fill="none" stroke="#173332" stroke-width="10"/></g>
+<g fill="#fff5c6">
+<path transform="translate(98 124) scale(0.55)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+<path transform="translate(169 65) scale(1)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+<path transform="translate(492 282) scale(0.55)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+<path transform="translate(547 71) scale(1)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+<path transform="translate(69 222) scale(0.55)" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20"/>
+</g>
+</svg>
